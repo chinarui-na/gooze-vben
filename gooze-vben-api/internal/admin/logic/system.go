@@ -589,7 +589,10 @@ func (self *SystemLogic) UserByName(username string) (user models.SysUsers, err 
 // @Summary UserAdd
 func (self *SystemLogic) UserAdd(ctx context.Context, params *dto.UpsertUserReq) (err error) {
 	if params.Password == "" {
-		params.Password = "123456"
+		return fmt.Errorf("密码不能为空")
+	}
+	if len(params.Password) < 8 {
+		return fmt.Errorf("密码长度不能少于8位")
 	}
 
 	username := params.Username
