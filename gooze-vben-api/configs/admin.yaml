@@ -1,13 +1,13 @@
 app:
   name: gooze-cli
-  env: debug
+  env: release
   addr: ":18002"
   timeout: 1
   routerPrefix: /api/v1
 databases:
   - name: master
     driver: mysql
-    dsn: root:123456@tcp(127.0.0.1:3307)/gooze-admin?charset=utf8&parseTime=True&loc=Local&timeout=5s
+    dsn: ${MYSQL_USER:root}:${MYSQL_PASSWORD}@tcp(${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3307})/${MYSQL_DB:gooze-admin}?charset=utf8&parseTime=True&loc=Local&timeout=5s
     useGorm: true
     remark: 以下配置是可选的，而且有些Driver是不支持有些配置的，如果没有配置，则使用默认配置
     logLevel: 3
@@ -21,7 +21,7 @@ redis:
   db: 0
   isCluster: false
 mongo:
-  url: mongodb://admin:123123@192.168.0.13:27017/?minPoolSize=5&maxPoolSize=35&maxIdleTimeMS=30000
+  url: ${MONGO_URL:mongodb://localhost:27017/?minPoolSize=5&maxPoolSize=35&maxIdleTimeMS=30000}
 log:
   remark: 日志的所有配置都是可选的，都有默认配置，可以先看一下下面关于配置的解释
   path: ./logs/
@@ -33,7 +33,7 @@ log:
   maxAge: 1
   compress: true
 jwt:
-  secretKey: 123456
+  secretKey: ${JWT_SECRET_KEY:please-change-this-secret-in-production}
   expire: 86400
 casbin:
   modePath: "./configs/rbac_model.conf"
@@ -41,7 +41,7 @@ casbin:
   dbName: master
 oss:
   type: local
-  url: "http://192.168.5.122:18002"
+  url: "${OSS_URL:http://localhost:18002}"
   accessKey: ""
   secretKey: ""
   bucketName: ""
