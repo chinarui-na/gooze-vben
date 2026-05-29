@@ -51,6 +51,17 @@ const [BaseForm, baseFormApi] = useVbenForm({
       rules: 'required',
     },
     {
+      component: 'RichEditor',
+      fieldName: 'introDetail',
+      label: '详细介绍',
+      defaultValue: '',
+      componentProps: {
+        height: '400px',
+        placeholder: '请输入内容...',
+        disabled: false,
+      },
+    },
+    {
       component: 'Input',
       fieldName: 'description',
       label: $t('page.material.image.description'),
